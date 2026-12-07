@@ -10,8 +10,8 @@
     {
       "repository": "https://github.com/iris-agent-project/iris-agent-official-packages",
       "folder": "google",
-      "commit": "2702f89ebda663f66b93f13e6c8dfefddc7a60cc",
-      "digest": "sha256:7d63ba4c38e64a691b0b8b694ecb011712ce5e68afa46d5f58c674dfbc00ac8e"
+      "commit": "0b59e918b042759239a7e0213d4ba5a1c2df6b45",
+      "digest": "sha256:81269fdbd15ac4259de8834b2090b96962780d7af21dae29a391004f8e07978c"
     }
   ]
 }
