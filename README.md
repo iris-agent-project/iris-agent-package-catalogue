@@ -14,8 +14,13 @@ The Iris project writes this repository. A trust agent may later move lines too.
 | [`listings/`](listings) | The project's copy of each line's listing, so that an instance can show the catalogue without contacting a package's repository |
 | [`FORMAT.md`](FORMAT.md) | The list's format, the listings' format and the rules the check holds |
 | [`check.py`](check.py) | The list's check |
+| [`tools/retired-names/`](tools/retired-names/README.md) | A synced copy of the rebrand's guard: see [below](#the-retired-names-guard) |
 
 To move a line, change `list.json` and its listing's copy, and run the check before you commit, as [`FORMAT.md`](FORMAT.md#run-the-check) says. A line moves only to a higher version.
+
+## The retired-names guard
+
+[`tools/retired-names/`](tools/retired-names/README.md) is a synced copy of the rebrand's guard, which keeps retired names from coming back. Its one source is the organization's `.github` repository. That repository is private until the repositories open, and a public repository can't use a private repository's action, so this one runs the copy instead, in [its workflow](.github/workflows/checks.yml). The copy's `FROM` file names the `.github` commit it came from. Don't edit the copy: change `.github`, then sync. Once `.github` is public, the workflow uses its action and the copy goes.
 
 ## Licence
 
