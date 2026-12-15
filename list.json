@@ -4,14 +4,14 @@
     {
       "repository": "https://github.com/iris-agent-project/iris-agent-official-packages",
       "folder": "firecrawl-search",
-      "commit": "9025cc59e565ca6dbf17f82ff6c42715316c882c",
-      "digest": "sha256:4d18b415668876b2fe6474121552f07f835fcc046064f3f4825245df7473353f"
+      "commit": "f4ab33a6b91792c2eea4673b48371db821ec1aa1",
+      "digest": "sha256:ea0d1119d5f0609f30c86e3ebce6161fdf0a0ca2a41c6ed15298545bc10fec4f"
     },
     {
       "repository": "https://github.com/iris-agent-project/iris-agent-official-packages",
       "folder": "google",
-      "commit": "6eb64f9505cb0d4ab84f728b3e02a10b98d65035",
-      "digest": "sha256:2b0112753badb7353740c987583f77939e60d09ed7573e1996980d6e6cfc286b"
+      "commit": "f4ab33a6b91792c2eea4673b48371db821ec1aa1",
+      "digest": "sha256:814a44d98b25f6060337ea4e71a7eb11441a3303818739e2c276d275b58cff3b"
     }
   ]
 }
