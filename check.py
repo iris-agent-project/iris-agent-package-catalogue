@@ -8,10 +8,10 @@ change to the list.
 
 It prints ok and ends with 0 when nothing is refused. At the first rule
 the list breaks it prints one line, which starts with a code of CODES and
-names the line of the list, and ends with 1. It ends with 2 when it is
+names the entry of the list, and ends with 1. It ends with 2 when it is
 used wrongly. README.md says each rule in plain words.
 
-It needs git as a command, and the Iris SDK to import: the validator's
+It needs git as a command, and the My Agent SDK to import: the validator's
 verdict on a package is the SDK's, and so is its digest.
 """
 import argparse
@@ -32,7 +32,7 @@ from my_agent_sdk_dev import strictjson
 # Every code the check gives, in the order it looks. The list is closed.
 CODES = (
     "bad-list",
-    "bad-line",
+    "bad-entry",
     "address-twice",
     "holds-a-package",
     "not-found",
@@ -47,7 +47,7 @@ FORMAT = 1
 NAMES = ("repository", "folder", "commit", "digest")
 
 _MAX_BYTES = 4 * 1024 * 1024
-# The list, its lines and one line: nothing nests deeper.
+# The list, its entries and one entry: nothing nests deeper.
 _MAX_DEPTH = 3
 
 _COMMIT = re.compile(r"[0-9a-f]{40}")
@@ -75,10 +75,10 @@ class NotFound(Exception):
 
 
 def _where(index=None, old=False):
-    """The place a refusal names: a line, counted from 1."""
+    """The place a refusal names: an entry, counted from 1."""
     if index is None:
         return "the old list" if old else ""
-    return ("the old list's line %d" if old else "line %d") % (index + 1)
+    return ("the old list's entry %d" if old else "entry %d") % (index + 1)
 
 
 # The list.
@@ -113,10 +113,10 @@ _FORMS = (
 
 
 def read(path, old=False):
-    """The lines of the list in a file, each a dict of NAMES.
+    """The entries of the list in a file, each a dict of NAMES.
 
-    Refuses a list that isn't in the format, a line that isn't in its
-    form, and two lines with one address.
+    Refuses a list that isn't in the format, an entry that isn't in its
+    form, and two entries with one address.
     """
     with open(path, "rb") as held:
         data = held.read(_MAX_BYTES + 1)
@@ -129,24 +129,24 @@ def read(path, old=False):
     if type(doc["format"]) is not int or doc["format"] != FORMAT:
         raise Refusal("bad-list", _where(old=old), "This check reads format %d alone." % FORMAT)
     if type(doc["packages"]) is not list:
-        raise Refusal("bad-list", _where(old=old), "packages is a list of lines.")
-    lines = doc["packages"]
-    for index, line in enumerate(lines):
-        if type(line) is not dict or set(line) != set(NAMES) or any(type(line[name]) is not str for name in NAMES):
-            words = "A line holds %s, each a string, and no other name." % ", ".join(NAMES)
+        raise Refusal("bad-list", _where(old=old), "packages is a list of entries.")
+    entries = doc["packages"]
+    for index, entry in enumerate(entries):
+        if type(entry) is not dict or set(entry) != set(NAMES) or any(type(entry[name]) is not str for name in NAMES):
+            words = "An entry holds %s, each a string, and no other name." % ", ".join(NAMES)
             raise Refusal("bad-list", _where(index, old), words)
-    for index, line in enumerate(lines):
+    for index, entry in enumerate(entries):
         for name, fits, words in _FORMS:
-            if not fits(line[name]):
-                raise Refusal("bad-line", _where(index, old), words)
+            if not fits(entry[name]):
+                raise Refusal("bad-entry", _where(index, old), words)
     seen = {}
-    for index, line in enumerate(lines):
-        address = (line["repository"], line["folder"])
+    for index, entry in enumerate(entries):
+        address = (entry["repository"], entry["folder"])
         if address in seen:
-            words = "Line %d names the same repository and folder." % (seen[address] + 1)
+            words = "Entry %d names the same repository and folder." % (seen[address] + 1)
             raise Refusal("address-twice", _where(index, old), words)
         seen[address] = index
-    return lines
+    return entries
 
 
 # A package's folder at one commit.
@@ -262,7 +262,7 @@ def taken(repository, folder, commit):
     what a disk can't hold apart, such as two paths that differ in capital
     letters alone. NotFound says what can't be taken.
     """
-    scratch = tempfile.mkdtemp(prefix="iris-list-check-")
+    scratch = tempfile.mkdtemp(prefix="my-agent-list-check-")
     try:
         if repository.startswith("/"):
             source = repository
@@ -280,10 +280,10 @@ def taken(repository, folder, commit):
 # The rules.
 
 
-def _package(line, where):
-    """The validator's verdict on a line's package, which it accepts."""
+def _package(entry, where):
+    """The validator's verdict on an entry's package, which it accepts."""
     try:
-        with taken(line["repository"], line["folder"], line["commit"]) as packed:
+        with taken(entry["repository"], entry["folder"], entry["commit"]) as packed:
             verdict = package_folder.take(packed)
     except NotFound as wrong:
         raise Refusal("not-found", where, str(wrong))
@@ -313,14 +313,14 @@ def check(new, old=None, holds=None):
 
     old is the list as it was, and holds is the list's own repository.
     """
-    lines = read(new)
+    entries = read(new)
     if holds is not None:
         _holds_no_package(holds)
 
     packages = []
-    for index, line in enumerate(lines):
-        verdict = _package(line, _where(index))
-        if verdict["digest"] != line["digest"]:
+    for index, entry in enumerate(entries):
+        verdict = _package(entry, _where(index))
+        if verdict["digest"] != entry["digest"]:
             words = "The package at the commit has the digest %s." % verdict["digest"]
             raise Refusal("digest-differs", _where(index), words)
         packages.append(verdict)
@@ -328,20 +328,20 @@ def check(new, old=None, holds=None):
     ids = {}
     for index, verdict in enumerate(packages):
         if verdict["id"] in ids:
-            words = "Line %d's package has the same id, %s." % (ids[verdict["id"]] + 1, verdict["id"])
+            words = "Entry %d's package has the same id, %s." % (ids[verdict["id"]] + 1, verdict["id"])
             raise Refusal("id-twice", _where(index), words)
         ids[verdict["id"]] = index
 
     if old is None:
         return
-    before = dict(((line["repository"], line["folder"]), (index, line)) for index, line in enumerate(read(old, old=True)))
-    for index, line in enumerate(lines):
-        was_at, was = before.get((line["repository"], line["folder"]), (None, None))
-        if was is None or was["commit"] == line["commit"]:
+    before = dict(((entry["repository"], entry["folder"]), (index, entry)) for index, entry in enumerate(read(old, old=True)))
+    for index, entry in enumerate(entries):
+        was_at, was = before.get((entry["repository"], entry["folder"]), (None, None))
+        if was is None or was["commit"] == entry["commit"]:
             continue
         earlier, verdict = _package(was, _where(was_at, old=True)), packages[index]
         if (earlier["id"], earlier["kind"]) != (verdict["id"], verdict["kind"]):
-            words = "The old list has %s, of the kind %s, at this address, and this is %s, of the kind %s." % (
+            words = "The old list has %s, of the type %s, at this address, and this is %s, of the type %s." % (
                 earlier["id"],
                 earlier["kind"],
                 verdict["id"],
