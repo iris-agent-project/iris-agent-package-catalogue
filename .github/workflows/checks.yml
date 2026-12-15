@@ -25,4 +25,4 @@ jobs:
         with:
           persist-credentials: false
       - name: Retired names, from the synced copy
-        run: python3 tools/retired-names/check --repository catalogue
+        run: python3 tools/retired-names/check --repository catalogue --enforce-private-details
