@@ -21,10 +21,10 @@ Beside the list, the folder `listings/` holds the project's copy of each line's 
 
 | File | Content |
 |---|---|
-| `<digest>.json` | The package's declaration, `iris-package.json`, byte for byte as it is at the line's commit. |
-| `<digest>.manifest` | The package's digest manifest: the line `iris-package-digest 1`, then one line for each file of the package, its SHA-256, two spaces and its path, sorted by path. |
+| `<digest>.json` | The package's declaration, `manifest.json`, byte for byte as it is at the line's commit. |
+| `<digest>.manifest` | The package's digest manifest: the line `manifest-digest 1`, then one line for each file of the package, its SHA-256, two spaces and its path, sorted by path. |
 
-An instance holds a copy to its line before it shows it: the SHA-256 of the manifest must be the line's digest, and the manifest's line for `iris-package.json` must be the SHA-256 of the declaration. A copy that isn't its line's isn't shown. The check doesn't hold the copies.
+An instance holds a copy to its line before it shows it: the SHA-256 of the manifest must be the line's digest, and the manifest's line for `manifest.json` must be the SHA-256 of the declaration. A copy that isn't its line's isn't shown. The check doesn't hold the copies.
 
 ## The rules the check holds
 
@@ -35,7 +35,7 @@ An instance holds a copy to its line before it shows it: the SHA-256 of the mani
 | `bad-list` | A list that isn't strict JSON in the form this page gives. A name given twice is one way to break it. |
 | `bad-line` | A line whose repository, folder, commit or digest isn't in its form. |
 | `address-twice` | Two lines with one address. An address is the repository and the folder together. |
-| `holds-a-package` | A file named `iris-package.json` anywhere in the list's own repository. |
+| `holds-a-package` | A file named `manifest.json` anywhere in the list's own repository. |
 | `not-found` | A line whose repository doesn't hold its commit, or whose commit doesn't hold its folder. |
 | `refused` | A line whose package the SDK's validator refuses. The printed line gives the validator's code. |
 | `digest-differs` | A line whose digest isn't the digest of its package at its commit. |

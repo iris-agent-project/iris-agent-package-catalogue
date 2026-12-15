@@ -25,9 +25,9 @@ import sys
 import tarfile
 import tempfile
 
-from iris_sdk_dev import definition
-from iris_sdk_dev import folder as package_folder
-from iris_sdk_dev import strictjson
+from my_agent_sdk_dev import definition
+from my_agent_sdk_dev import folder as package_folder
+from my_agent_sdk_dev import strictjson
 
 # Every code the check gives, in the order it looks. The list is closed.
 CODES = (
@@ -294,13 +294,13 @@ def _package(line, where):
 
 
 def _holds_no_package(top):
-    declaration = definition.load().lowest()["declaration"]["file"]
+    manifest = definition.load().lowest()["manifest"]["file"]
     for at, folders, files in os.walk(top):
         if at == top and ".git" in folders:
             folders.remove(".git")
         folders.sort()
-        if declaration in files:
-            found = os.path.relpath(os.path.join(at, declaration), top)
+        if manifest in files:
+            found = os.path.relpath(os.path.join(at, manifest), top)
             raise Refusal("holds-a-package", found, "The list's repository holds no package.")
 
 
