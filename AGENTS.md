@@ -2,6 +2,10 @@
 
 This repository is part of The My Agent Project. Before you change anything, read `AGENTS.md` and `docs/foundations.md` in `iris-agent-core`, then this repository's `README.md`. They apply here.
 
+## What belongs in this list
+
+Read `docs/extensions.md` in `iris-agent-core` before you add or change an extension. It's the one home of what goes where. This repository holds the list of the project's own packages, and no package's code.
+
 ## Past work and where to write
 
 The project keeps its spikes, research, notes and history in its private `maintainers` repository, the project's record, checked out beside this one.
