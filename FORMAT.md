@@ -47,6 +47,8 @@ The last two rules compare the list with the list as it was, so the check holds 
 
 The check reads a package as its folder at the entry's commit: every file the commit holds, by path and content. It checks nothing out, and it reads none of your git settings.
 
+Only the project's own packages may carry a compiled library. The check takes a package as the project's when its entry names the project's packages repository by its `https` address, as an instance does. From any other address, or from a copy on your own computer, a package with a library is `refused`.
+
 ## Run the check
 
 The check needs Python 3.14, git and the My Agent SDK, from which it imports the validator and the digest. It reads each entry's repository over HTTPS with no credential, so an entry whose repository is private is refused `not-found`.
