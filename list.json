@@ -24,6 +24,12 @@
       "folder": "home-assistant",
       "commit": "a11f55bc347991a6b0f72228f0bbf5a44e6ba191",
       "digest": "sha256:b93aa6572804a9b0160bbc9bc186d303e0b6e546aa343c43a69f44d7a7c82392"
+    },
+    {
+      "repository": "https://github.com/iris-agent-project/iris-agent-official-packages",
+      "folder": "tailscale",
+      "commit": "a11f55bc347991a6b0f72228f0bbf5a44e6ba191",
+      "digest": "sha256:d5fd1f9f05f1f407ca32aa69b65348c4a4fa2bf012fe102cca3a878d2eb3a8a7"
     }
   ]
 }
