@@ -28,8 +28,8 @@
     {
       "repository": "https://github.com/iris-agent-project/iris-agent-official-packages",
       "folder": "tailscale",
-      "commit": "a11f55bc347991a6b0f72228f0bbf5a44e6ba191",
-      "digest": "sha256:d5fd1f9f05f1f407ca32aa69b65348c4a4fa2bf012fe102cca3a878d2eb3a8a7"
+      "commit": "26181f3ca3577c9fe0c0d0bd07a112cef525f279",
+      "digest": "sha256:6d5329099030d9e71426b78f623c63e647101f594e40880f022012160800556d"
     }
   ]
 }
