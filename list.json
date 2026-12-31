@@ -12,6 +12,12 @@
       "folder": "google",
       "commit": "4c6de232f34a70f9a5c722bdfc2ab66b81f34666",
       "digest": "sha256:1909fb7dde8cc272d5b8efb87a5c1d2470b9c59834e228e5cc3324d79c81eb15"
+    },
+    {
+      "repository": "https://github.com/iris-agent-project/iris-agent-official-packages",
+      "folder": "home-assistant",
+      "commit": "a11f55bc347991a6b0f72228f0bbf5a44e6ba191",
+      "digest": "sha256:b93aa6572804a9b0160bbc9bc186d303e0b6e546aa343c43a69f44d7a7c82392"
     }
   ]
 }
