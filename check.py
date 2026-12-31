@@ -56,6 +56,11 @@ _FOLDER_PART = re.compile(r"[A-Za-z0-9._-]{1,100}")
 # One spelling for one repository, so that equal addresses are equal text.
 _ELSEWHERE = re.compile(r"https://[a-z0-9.-]+(/[a-z0-9._-]+)+")
 
+# The project's own packages repository. An instance takes a package that the
+# list names from it as official, and only an official package may carry a
+# compiled library.
+OFFICIAL = "https://github.com/iris-agent-project/iris-agent-official-packages"
+
 
 class Refusal(Exception):
     """One rule the list breaks: the code, the place and a sentence."""
@@ -284,7 +289,7 @@ def _package(entry, where):
     """The validator's verdict on an entry's package, which it accepts."""
     try:
         with taken(entry["repository"], entry["folder"], entry["commit"]) as packed:
-            verdict = package_folder.take(packed)
+            verdict = package_folder.take(packed, official=entry["repository"] == OFFICIAL)
     except NotFound as wrong:
         raise Refusal("not-found", where, str(wrong))
     if not verdict["ok"]:
